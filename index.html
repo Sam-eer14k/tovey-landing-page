@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Tovey Engineering manufactures force transducers, load cells, and force and torque calibration systems with measurement uncertainty as low as 0.025% of reading.">
+	<meta name="keywords" content="force transducer, load cell, force calibration, torque calibration, metrology, aerospace, automotive, strain gage, Phoenix Arizona">
+	<meta property="og:title" content="Tovey Engineering - Force Transducers & Calibration Systems">
+	<meta property="og:description" content="Precision load cells and force and torque calibration systems, built in-house in Phoenix, Arizona.">
+	<title>Tovey Engineering | Force Transducers & Calibration Systems</title>
+
+	<!-- Favicon generated from Tovey Favicon.png -->
+	<link rel="icon" type="image/png" href="assets/images/tovey-favicon.png">
+	<link rel="apple-touch-icon" href="assets/images/tovey-favicon.png">
+
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+	<style>
+	/* =========================================================
+	   TOVEY ENGINEERING — Design tokens
+	   Palette derived from the Tovey logo (red slashes on graphite)
+	   ========================================================= */
+	:root{
+		--primary:#D32F2B;
+		--primary-dark:#A81F1C;
+		--primary-soft:rgba(211,47,43,.10);
+		--secondary:#14181D;
+		--secondary-2:#1C222A;
+		--ink:#171A1E;
+		--muted:#6B7178;
+		--muted-2:#9AA0A6;
+		--surface:#F5F6F7;
+		--surface-2:#EEF0F1;
+		--line:#E3E5E7;
+		--white:#FFFFFF;
+
+		--ff-display:'Archivo',system-ui,sans-serif;
+		--ff-body:'Inter',system-ui,sans-serif;
+		--ff-mono:'IBM Plex Mono',ui-monospace,monospace;
+
+		--container:1200px;
+		--radius:4px;
+		--shadow-sm:0 2px 10px rgba(20,24,29,.06);
+		--shadow-md:0 18px 45px rgba(20,24,29,.12);
+		--shadow-primary:0 14px 30px rgba(211,47,43,.30);
+		--ease:cubic-bezier(.22,.61,.36,1);
+	}
+
+	*,*::before,*::after{box-sizing:border-box}
+	html{scroll-behavior:smooth}
+	body{
+		margin:0;
+		font-family:var(--ff-body);
+		color:var(--ink);
+		background:var(--white);
+		font-size:16px;
+		line-height:1.7;
+		-webkit-font-smoothing:antialiased;
+		overflow-x:hidden;
+	}
+	img{max-width:100%;display:block}
+	a{color:inherit;text-decoration:none}
+	ul{margin:0;padding:0;list-style:none}
+	h1,h2,h3,h4,h5,h6{font-family:var(--ff-display);margin:0;line-height:1.12;color:var(--ink);letter-spacing:-.01em}
+
+	.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 24px}
+	.mono{font-family:var(--ff-mono)}
+
+	/* ---- Eyebrow: calibration-tick motif (the signature) ---- */
+	.eyebrow{
+		display:inline-flex;align-items:center;gap:12px;
+		font-family:var(--ff-mono);font-size:.72rem;font-weight:600;
+		letter-spacing:.22em;text-transform:uppercase;color:var(--primary);
+		margin-bottom:18px;
+	}
+	.eyebrow::before{
+		content:"";width:34px;height:14px;flex:none;
+		background-image:repeating-linear-gradient(90deg,var(--primary) 0 2px,transparent 2px 7px);
+	}
+	.eyebrow.on-dark{color:#FF6B60}
+	.eyebrow.center{justify-content:center}
+
+	.section-head{max-width:560px}
+	.section-head.center{margin:0 auto;text-align:center}
+	.section-head h2{font-size:clamp(1.9rem,3.4vw,2.9rem);font-weight:800}
+	.section-head.center .eyebrow{justify-content:center}
+	.lead{color:var(--muted);font-size:1.02rem}
+
+	/* ---- Buttons ---- */
+	.btn{
+		display:inline-flex;align-items:center;gap:10px;
+		font-family:var(--ff-display);font-weight:700;font-size:.82rem;
+		letter-spacing:.06em;text-transform:uppercase;
+		padding:16px 30px;border-radius:var(--radius);border:2px solid transparent;
+		cursor:pointer;transition:.25s var(--ease);
+	}
+	.btn i{font-size:.85em;transition:transform .25s var(--ease)}
+	.btn-primary{background:var(--primary);color:#fff;box-shadow:var(--shadow-primary)}
+	.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+	.btn-primary:hover i{transform:translateX(4px)}
+	.btn-outline{border-color:rgba(255,255,255,.35);color:#fff}
+	.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+	.btn-dark{background:var(--secondary);color:#fff}
+	.btn-dark:hover{background:#000;transform:translateY(-2px)}
+	.btn-dark:hover i{transform:translateX(4px)}
+
+	/* ---- Reveal on scroll ---- */
+	.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+	.reveal.in{opacity:1;transform:none}
+
+	/* =========================================================
+	   TOP BAR
+	   ========================================================= */
+	.topbar{background:var(--secondary);color:#C9CDD2;font-size:.8rem}
+	.topbar .container{display:flex;justify-content:space-between;align-items:center;min-height:44px;flex-wrap:wrap;gap:6px}
+	.topbar ul{display:flex;gap:26px;flex-wrap:wrap}
+	.topbar li{display:flex;align-items:center;gap:8px}
+	.topbar i{color:var(--primary)}
+	.topbar a:hover{color:#fff}
+	.topbar-social{display:flex;gap:16px}
+	.topbar-social a{color:#C9CDD2}
+	.topbar-social a:hover{color:var(--primary)}
+
+	/* =========================================================
+	   HEADER / NAV
+	   ========================================================= */
+	.site-header{position:sticky;top:0;z-index:1000;background:var(--secondary);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+	.nav-inner{display:flex;align-items:center;justify-content:space-between;min-height:78px;gap:24px}
+	.logo img{height:40px;width:auto}
+	.main-nav ul{display:flex;gap:34px}
+	.main-nav a{
+		font-family:var(--ff-display);font-weight:600;font-size:.9rem;
+		color:#E7E9EC;letter-spacing:.01em;padding:8px 0;position:relative;
+	}
+	.main-nav a::after{
+		content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+		background:var(--primary);transition:width .25s var(--ease);
+	}
+	.main-nav a:hover,.main-nav a.active{color:#fff}
+	.main-nav a:hover::after,.main-nav a.active::after{width:100%}
+	.nav-cta{display:flex;align-items:center;gap:18px}
+	.nav-phone{display:flex;align-items:center;gap:10px;color:#E7E9EC;font-family:var(--ff-mono);font-size:.9rem;font-weight:500}
+	.nav-phone i{color:var(--primary)}
+	.nav-cta .btn{padding:12px 22px}
+	.nav-toggle{display:none;background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer}
+
+	/* =========================================================
+	   HERO with background video
+	   ========================================================= */
+	.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;background:var(--secondary)}
+	.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+	.hero-overlay{position:absolute;inset:0;z-index:1;
+		background:linear-gradient(100deg,rgba(15,18,22,.90) 0%,rgba(15,18,22,.72) 42%,rgba(15,18,22,.42) 100%);}
+	.hero-overlay::after{content:"";position:absolute;inset:0;
+		background:linear-gradient(0deg,rgba(15,18,22,.55),transparent 40%);}
+	.hero .container{position:relative;z-index:2;padding-top:70px;padding-bottom:70px}
+	.hero-content{max-width:720px}
+	.hero .eyebrow{color:#FF6B60}
+	.hero h1{
+		color:#fff;font-weight:900;font-size:clamp(2.3rem,5.4vw,4.15rem);
+		line-height:1.04;letter-spacing:-.02em;margin-bottom:22px;
+	}
+	.hero h1 .accent{color:var(--primary)}
+	.hero p{color:#D3D7DC;font-size:1.12rem;max-width:600px;margin-bottom:20px}
+	.hero-spec{
+		display:flex;gap:34px;flex-wrap:wrap;margin:26px 0 34px;
+		padding-top:24px;border-top:1px solid rgba(255,255,255,.14);
+	}
+	.hero-spec .item .num{font-family:var(--ff-mono);color:#fff;font-size:1.35rem;font-weight:600}
+	.hero-spec .item .lbl{font-size:.78rem;color:var(--muted-2);letter-spacing:.04em}
+	.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+	.hero-scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.7);font-size:1.1rem;animation:bob 2s infinite}
+	@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+	/* =========================================================
+	   WHAT WE BUILD : expanding panel rig (overlaps the hero)
+	   Three panels of uneven width; the active one grows and
+	   reveals a spec list, capability chips and a magnetic CTA.
+	   ========================================================= */
+	.services{position:relative;z-index:5;margin-top:-88px}
+	.build-rig{display:flex;gap:14px;align-items:stretch}
+	.build-panel{
+		position:relative;flex:1 1 0;min-width:0;overflow:hidden;cursor:pointer;
+		background:linear-gradient(160deg,var(--secondary-2),#0E1216);
+		border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);
+		padding:36px 32px;color:#fff;
+		transition:flex-grow .5s var(--ease),background .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease);
+		box-shadow:0 18px 45px rgba(0,0,0,.30);
+	}
+	/* the active panel takes roughly double the room */
+	.build-panel.on{flex-grow:2.1;background:linear-gradient(150deg,var(--primary-dark),var(--primary));border-color:transparent;box-shadow:var(--shadow-primary)}
+	.build-panel::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--primary);opacity:.7;transition:.4s var(--ease)}
+	.build-panel.on::after{background:#fff;opacity:1}
+	/* faint tick texture inside each panel, brand motif */
+	.build-panel .bp-tex{position:absolute;right:-30px;top:-30px;width:180px;height:180px;pointer-events:none;opacity:.10;
+		background-image:repeating-linear-gradient(135deg,#fff 0 2px,transparent 2px 12px);transition:.5s var(--ease)}
+	.build-panel.on .bp-tex{opacity:.16;transform:rotate(6deg) scale(1.1)}
+	.bp-head{display:flex;align-items:flex-start;gap:16px}
+	.bp-ico{flex:none;width:56px;height:56px;border-radius:var(--radius);display:grid;place-items:center;font-size:1.6rem;color:var(--primary);background:rgba(211,47,43,.12);transition:.4s var(--ease)}
+	.build-panel.on .bp-ico{background:rgba(255,255,255,.16);color:#fff}
+	.bp-no{margin-left:auto;font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.14em;color:var(--muted-2);padding-top:6px;transition:.4s var(--ease)}
+	.build-panel.on .bp-no{color:rgba(255,255,255,.85)}
+	.bp-eyebrow{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);margin:22px 0 8px;transition:.4s var(--ease)}
+	.build-panel.on .bp-eyebrow{color:rgba(255,255,255,.85)}
+	.bp-title{font-family:var(--ff-display);font-size:1.4rem;font-weight:800;color:#fff;line-height:1.1}
+	.bp-lede{color:#AEB4BB;font-size:.94rem;margin-top:12px;transition:color .4s var(--ease)}
+	.build-panel.on .bp-lede{color:rgba(255,255,255,.92)}
+	/* the reveal: spec figure + chips + cta, collapsed until active */
+	.bp-reveal{max-height:0;opacity:0;overflow:hidden;transition:max-height .55s var(--ease),opacity .45s var(--ease),margin .45s var(--ease);margin-top:0}
+	.build-panel.on .bp-reveal{max-height:320px;opacity:1;margin-top:22px}
+	.bp-spec{display:flex;align-items:baseline;gap:10px;padding:14px 16px;border-radius:var(--radius);background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14)}
+	.bp-spec .k{font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+	.bp-spec .v{font-family:var(--ff-mono);font-size:1.12rem;font-weight:600;color:#fff;margin-left:auto}
+	.bp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+	.bp-chips span{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.04em;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16);padding:6px 11px;border-radius:20px}
+	.bp-cta{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-family:var(--ff-display);font-weight:700;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:#fff}
+	.bp-cta .mag{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;transition:transform .25s var(--ease),background .25s var(--ease)}
+	.build-panel.on .bp-cta:hover .mag{background:#fff;color:var(--primary)}
+	.bp-collapsed-hint{position:absolute;left:32px;bottom:26px;font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);opacity:1;transition:.3s var(--ease)}
+	.build-panel.on .bp-collapsed-hint{opacity:0}
+
+	/* =========================================================
+	   SECTION SPACING
+	   ========================================================= */
+	.section{padding:100px 0}
+	.section.tight{padding:84px 0}
+	.bg-surface{background:var(--surface)}
+
+	/* =========================================================
+	   WHO WE ARE : offset / layered composition
+	   Tilted image stack, hover-reveal facility card, count-up
+	   stat overlapping the copy column, staggered checklist.
+	   ========================================================= */
+	.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
+	.about-media{position:relative;padding:26px 26px 40px 12px}
+	/* offset red rule block sitting behind the image, slight rotate */
+	.about-media .frame{position:absolute;left:0;top:0;width:74%;height:82%;border:2px solid var(--primary);border-radius:var(--radius);z-index:0;transform:rotate(-2.5deg);transition:transform .5s var(--ease)}
+	.about-media:hover .frame{transform:rotate(-1.2deg)}
+	.about-figure{position:relative;z-index:1;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md);transform:rotate(1deg);transition:transform .5s var(--ease)}
+	.about-media:hover .about-figure{transform:rotate(0deg)}
+	.about-figure img{width:100%;display:block;transition:transform .8s var(--ease)}
+	.about-media:hover .about-figure img{transform:scale(1.05)}
+	.about-figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(14,18,22,.82));opacity:.9;transition:.4s var(--ease)}
+	/* facility detail overlay, slides up on hover/focus */
+	.facility{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 24px;color:#fff;transform:translateY(14px);opacity:0;transition:.45s var(--ease)}
+	.about-figure:hover .facility,.about-media:hover .facility,.about-figure:focus-within .facility{transform:none;opacity:1}
+	.facility .f-tag{display:inline-flex;align-items:center;gap:9px;font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:#FF6B60;margin-bottom:8px}
+	.facility .f-tag .tk{width:22px;height:9px;background-image:repeating-linear-gradient(90deg,#FF6B60 0 2px,transparent 2px 6px)}
+	.facility .f-rows{display:flex;gap:26px;flex-wrap:wrap}
+	.facility .f-rows div{font-family:var(--ff-mono);font-size:.82rem;color:#D7Dadd}
+	.facility .f-rows b{color:#fff;font-weight:600}
+	/* count-up stat card, overlaps the seam between image and copy */
+	.about-badge{position:absolute;right:-26px;top:34px;z-index:3;background:var(--primary);color:#fff;padding:20px 24px;border-radius:var(--radius);box-shadow:var(--shadow-primary);text-align:left}
+	.about-badge::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:rgba(255,255,255,.5)}
+	.about-badge .n{font-family:var(--ff-mono);font-size:1.9rem;font-weight:600;line-height:1}
+	.about-badge .n .unit{font-size:.62em;margin-left:2px;opacity:.85}
+	.about-badge .t{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;opacity:.92;margin-top:4px}
+
+	.check-list{margin:26px 0 34px;border-top:1px solid var(--line)}
+	.check-list li{display:flex;gap:16px;padding:15px 0;align-items:flex-start;border-bottom:1px solid var(--line);
+		opacity:0;transform:translateX(-16px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+	.check-list li.in{opacity:1;transform:none}
+	.check-list li .ck{flex:none;width:26px;height:26px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:.72rem;margin-top:1px;transition:.3s var(--ease)}
+	.check-list li:hover .ck{background:var(--primary);color:#fff}
+	.check-list li span{color:var(--muted);font-size:.97rem}
+	.check-list li span b{color:var(--ink);font-weight:600}
+
+	/* =========================================================
+	   STAT BAND (the metrology numbers lead)
+	   ========================================================= */
+	.stats{background:var(--secondary);position:relative;overflow:hidden}
+	.stats::before{content:"";position:absolute;inset:0;
+		background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 46px);}
+	.stats-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr)}
+	.stat{padding:56px 30px;text-align:center;border-left:1px solid rgba(255,255,255,.08)}
+	.stat:first-child{border-left:0}
+	.stat .s-ico{color:var(--primary);font-size:1.7rem;margin-bottom:14px}
+	.stat .num{font-family:var(--ff-mono);color:#fff;font-size:2.7rem;font-weight:600;line-height:1;letter-spacing:-.02em}
+	.stat .num .unit{font-size:1.1rem;color:var(--primary);margin-left:2px}
+	.stat .lbl{color:var(--muted-2);font-size:.82rem;letter-spacing:.05em;margin-top:10px;text-transform:uppercase}
+
+	/* =========================================================
+	   HOW WE WORK : "The Calibration Line" interactive stepper
+	   A horizontal calibration rail drives an active-stage state.
+	   Hover / click / arrow-key a stop to advance; each stage
+	   reveals a mono spec readout. Palette tokens only.
+	   ========================================================= */
+	.hiw{background:var(--secondary);position:relative;overflow:hidden;color:#fff}
+	/* faint measurement grid + red edge wash, using existing tokens */
+	.hiw::before{content:"";position:absolute;inset:0;pointer-events:none;
+		background-image:
+			repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px),
+			repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 64px);}
+	.hiw::after{content:"";position:absolute;top:-30%;right:-10%;width:60%;height:160%;pointer-events:none;
+		background:radial-gradient(closest-side,rgba(211,47,43,.16),transparent 70%);filter:blur(10px);}
+	.hiw-inner{position:relative;z-index:1}
+
+	/* header row: eyebrow + title on the left, live status chip on the right */
+	.hiw-top{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+	.hiw-top h2{color:#fff;font-size:clamp(1.9rem,3.4vw,2.9rem);font-weight:800;max-width:560px}
+	.hiw-top .eyebrow{color:#FF6B60}
+	.hiw-status{display:flex;align-items:center;gap:12px;font-family:var(--ff-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);white-space:nowrap}
+	.hiw-status .dot{width:9px;height:9px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 0 rgba(211,47,43,.6);animation:pulse 2.4s infinite}
+	.hiw-status b{color:#fff;font-weight:600}
+	@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(211,47,43,.55)}70%{box-shadow:0 0 0 10px rgba(211,47,43,0)}100%{box-shadow:0 0 0 0 rgba(211,47,43,0)}}
+
+	/* the calibration rail: ticks + a fill that tracks the active stage */
+	.rail{position:relative;height:70px;margin-bottom:8px}
+	.rail-ticks{position:absolute;inset:0;bottom:auto;top:24px;height:20px;
+		background-image:
+			repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 16px),
+			repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 2px,transparent 2px 80px);}
+	.rail-line{position:absolute;left:0;right:0;top:33px;height:2px;background:rgba(255,255,255,.14)}
+	.rail-fill{position:absolute;left:0;top:32px;height:4px;background:linear-gradient(90deg,var(--primary-dark),var(--primary));border-radius:2px;width:12%;transition:width .55s var(--ease);box-shadow:0 0 12px rgba(211,47,43,.5)}
+	.rail-stops{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center}
+	.stop{appearance:none;background:none;border:0;cursor:pointer;position:relative;padding:22px 10px 0;display:flex;flex-direction:column;align-items:center;gap:0;flex:none}
+	.stop .knob{width:16px;height:16px;border-radius:50%;background:var(--secondary);border:2px solid rgba(255,255,255,.35);transition:.3s var(--ease);position:relative;z-index:2}
+	.stop .cap{margin-top:14px;font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);transition:color .3s var(--ease);white-space:nowrap}
+	.stop:hover .knob{border-color:#fff;transform:scale(1.15)}
+	.stop.on .knob{background:var(--primary);border-color:var(--primary);box-shadow:0 0 0 5px rgba(211,47,43,.18),0 0 16px rgba(211,47,43,.55)}
+	.stop.done .knob{background:rgba(211,47,43,.5);border-color:rgba(211,47,43,.6)}
+	.stop.on .cap{color:#fff}
+	.stop:focus-visible{outline:none}
+	.stop:focus-visible .knob{outline:2px solid #fff;outline-offset:3px}
+
+	/* the stage cluster: asymmetric, active panel is wide, others compressed */
+	.hiw-stage{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;margin-top:44px;align-items:stretch}
+
+	/* left: the active stage panel (spec sheet) */
+	.stage-panel{position:relative;background:linear-gradient(150deg,var(--secondary-2),#0F1318);border:1px solid rgba(255,255,255,.10);border-radius:var(--radius);padding:38px 40px;overflow:hidden;min-height:340px;
+		transform-style:preserve-3d;transition:transform .25s var(--ease),box-shadow .35s var(--ease);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+	.stage-panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--primary),transparent)}
+	.stage-panel .p-index{position:absolute;top:14px;right:26px;font-family:var(--ff-mono);font-weight:600;font-size:6.5rem;line-height:1;color:rgba(255,255,255,.05);letter-spacing:-.04em;pointer-events:none;transition:.4s var(--ease)}
+	.stage-panel .p-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#FF6B60;margin-bottom:18px}
+	.stage-panel .p-kicker .tk{width:26px;height:10px;background-image:repeating-linear-gradient(90deg,#FF6B60 0 2px,transparent 2px 7px)}
+	.stage-panel h3{color:#fff;font-size:1.8rem;font-weight:800;margin-bottom:14px}
+	.stage-panel .p-body{color:#C9CDD2;font-size:1rem;max-width:46ch;margin-bottom:26px}
+	/* stage content swaps with a crossfade */
+	.stage-face{position:absolute;inset:0;padding:38px 40px;opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
+	.stage-face.show{opacity:1;transform:none;pointer-events:auto;position:relative}
+
+	/* the spec readout grid inside each stage */
+	.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);overflow:hidden;max-width:440px}
+	.spec-cell{background:#0F1318;padding:14px 16px}
+	.spec-cell .k{font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-bottom:5px}
+	.spec-cell .v{font-family:var(--ff-mono);font-size:1.02rem;color:#fff;font-weight:500}
+	.spec-cell .v .u{color:var(--primary);font-size:.8em;margin-left:2px}
+
+	/* right: the stacked stage selector list (compressed cards) */
+	.stage-list{display:flex;flex-direction:column;gap:12px}
+	.stage-item{position:relative;text-align:left;appearance:none;cursor:pointer;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:16px 18px;display:flex;align-items:center;gap:16px;color:#fff;transition:.3s var(--ease);flex:1}
+	.stage-item:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);transform:translateX(4px)}
+	.stage-item.on{background:linear-gradient(100deg,rgba(211,47,43,.16),rgba(255,255,255,.03));border-color:rgba(211,47,43,.5)}
+	.stage-item .si-ico{flex:none;width:44px;height:44px;border-radius:var(--radius);background:rgba(211,47,43,.12);display:grid;place-items:center;color:var(--primary);font-size:1.15rem;transition:.3s var(--ease)}
+	.stage-item.on .si-ico{background:var(--primary);color:#fff}
+	.stage-item .si-txt .si-n{font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.14em;color:var(--muted-2);text-transform:uppercase}
+	.stage-item .si-txt .si-t{font-family:var(--ff-display);font-weight:600;font-size:1rem;line-height:1.2;color:#fff}
+	.stage-item .si-arrow{margin-left:auto;color:var(--muted-2);font-size:.8rem;opacity:0;transform:translateX(-6px);transition:.3s var(--ease)}
+	.stage-item.on .si-arrow,.stage-item:hover .si-arrow{opacity:1;transform:none;color:var(--primary)}
+	.stage-item:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+	.hiw-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px}
+	.hiw-foot .note{font-family:var(--ff-mono);font-size:.78rem;color:var(--muted-2)}
+	.hiw-foot .note b{color:#fff;font-weight:600}
+
+	/* =========================================================
+	   CAPABILITIES / SKILLS + CONTACT
+	   ========================================================= */
+	.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+	.meter{margin-bottom:30px}
+	.meter:last-child{margin-bottom:0}
+	.meter-top{display:flex;justify-content:space-between;margin-bottom:10px}
+	.meter-top .m-name{font-family:var(--ff-display);font-weight:600;font-size:1rem}
+	.meter-top .m-val{font-family:var(--ff-mono);font-weight:600;color:var(--primary);font-size:.95rem}
+	.meter-track{height:8px;background:var(--surface-2);border-radius:20px;overflow:hidden}
+	.meter-fill{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-dark));border-radius:20px;transition:width 1.3s var(--ease)}
+
+	.contact-card{background:var(--secondary);border-radius:var(--radius);padding:44px;box-shadow:var(--shadow-md)}
+	.contact-card .eyebrow{color:#FF6B60}
+	.contact-card h2{color:#fff;font-size:1.9rem;font-weight:800;margin-bottom:8px}
+	.contact-card .sub{color:#AEB4BB;font-size:.95rem;margin-bottom:26px}
+	.field{margin-bottom:16px}
+	.field label{display:block;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-2);margin-bottom:7px;font-family:var(--ff-mono)}
+	.field input,.field select,.field textarea{
+		width:100%;padding:14px 16px;background:var(--secondary-2);border:1px solid rgba(255,255,255,.12);
+		border-radius:var(--radius);color:#fff;font-family:var(--ff-body);font-size:.95rem;transition:.2s;
+	}
+	.field textarea{resize:vertical;min-height:96px}
+	.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+	.field input::placeholder,.field textarea::placeholder{color:#6B7178}
+	.contact-card .btn{width:100%;justify-content:center;margin-top:6px}
+	.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+	.form-note{color:#8A9098;font-size:.78rem;margin-top:14px;text-align:center}
+
+	/* =========================================================
+	   PROJECTS / APPLICATIONS
+	   ========================================================= */
+	.projects{background:var(--secondary);position:relative}
+	.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+	.proj-card{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;background:var(--secondary-2)}
+	.proj-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+	.proj-card:hover img{transform:scale(1.06)}
+	.proj-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,18,22,.88),transparent 55%)}
+	.proj-info{position:absolute;left:0;bottom:0;padding:26px;z-index:2}
+	.proj-info .tag{font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:#FF6B60;display:block;margin-bottom:8px}
+	.proj-info h4{color:#fff;font-size:1.2rem;font-weight:700}
+	.proj-info .go{position:absolute;top:-46px;right:26px;width:42px;height:42px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.7);transition:.3s var(--ease)}
+	.proj-card:hover .go{opacity:1;transform:scale(1)}
+
+	/* =========================================================
+	   TESTIMONIALS
+	   ========================================================= */
+	.tst-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:52px}
+	.tst-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:36px;position:relative;box-shadow:var(--shadow-sm)}
+	.tst-card .quote{position:absolute;top:26px;right:30px;font-size:3.4rem;font-family:var(--ff-display);color:var(--primary-soft);line-height:1}
+	.tst-card .stars{color:var(--primary);margin-bottom:16px;font-size:.85rem;letter-spacing:2px}
+	.tst-card p{font-size:1.02rem;color:#3A3F45;position:relative;z-index:1}
+	.tst-who{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+	.tst-who .av{width:48px;height:48px;border-radius:50%;background:var(--secondary);color:#fff;display:grid;place-items:center;font-family:var(--ff-display);font-weight:700}
+	.tst-who .n{font-family:var(--ff-display);font-weight:700;font-size:1rem}
+	.tst-who .r{font-family:var(--ff-mono);font-size:.76rem;color:var(--muted);letter-spacing:.03em}
+
+	/* ---- Client strip ---- */
+	.clients{padding:52px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+	.clients-row{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+	.client{font-family:var(--ff-display);font-weight:700;font-size:1.05rem;color:var(--muted-2);letter-spacing:.02em;transition:color .25s;display:flex;align-items:center;gap:9px}
+	.client i{color:var(--line);font-size:1.2rem}
+	.client:hover{color:var(--secondary)}
+	.client:hover i{color:var(--primary)}
+
+	/* =========================================================
+	   CTA STRIP
+	   ========================================================= */
+	.cta-strip{background:var(--primary);position:relative;overflow:hidden}
+	.cta-strip::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 18px)}
+	.cta-inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:52px 0;flex-wrap:wrap}
+	.cta-inner h2{color:#fff;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;max-width:640px}
+	.cta-inner p{color:rgba(255,255,255,.9);margin-top:8px}
+	.cta-strip .btn-dark{background:#fff;color:var(--primary)}
+	.cta-strip .btn-dark:hover{background:var(--secondary);color:#fff}
+
+	/* =========================================================
+	   FOOTER
+	   ========================================================= */
+	.site-footer{background:var(--secondary);color:#AEB4BB}
+	.footer-top{padding:74px 0 40px}
+	.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px}
+	.footer-logo img{height:38px;margin-bottom:22px}
+	.footer-col h4{color:#fff;font-size:1.05rem;font-weight:700;margin-bottom:22px;position:relative;padding-bottom:12px}
+	.footer-col h4::after{content:"";position:absolute;left:0;bottom:0;width:34px;height:3px;background:var(--primary)}
+	.footer-col p{font-size:.92rem}
+	.footer-col ul li{margin-bottom:11px}
+	.footer-col ul a{font-size:.92rem;transition:.2s;display:inline-flex;align-items:center;gap:9px}
+	.footer-col ul a:hover{color:#fff;padding-left:4px}
+	.footer-col ul a i{color:var(--primary);font-size:.75rem}
+	.footer-contact li{display:flex;gap:13px;margin-bottom:16px;font-size:.92rem}
+	.footer-contact li i{color:var(--primary);margin-top:4px;flex:none}
+	.footer-social{display:flex;gap:12px;margin-top:22px}
+	.footer-social a{width:40px;height:40px;border-radius:var(--radius);background:var(--secondary-2);display:grid;place-items:center;color:#C9CDD2;transition:.25s}
+	.footer-social a:hover{background:var(--primary);color:#fff;transform:translateY(-3px)}
+	.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:22px 0}
+	.footer-bottom .container{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+	.footer-bottom p{font-size:.85rem;margin:0}
+	.footer-bottom a{color:var(--primary)}
+	.footer-links{display:flex;gap:22px}
+	.footer-links a{font-size:.85rem;color:#AEB4BB}
+	.footer-links a:hover{color:#fff}
+
+	/* ---- Scroll top ---- */
+	.scrolltop{position:fixed;right:24px;bottom:24px;width:48px;height:48px;border-radius:var(--radius);background:var(--primary);color:#fff;border:0;display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(16px);pointer-events:none;transition:.3s var(--ease);z-index:900;box-shadow:var(--shadow-primary)}
+	.scrolltop.show{opacity:1;transform:none;pointer-events:auto}
+	.scrolltop:hover{background:var(--primary-dark)}
+
+	/* =========================================================
+	   CUSTOM CURSOR (fine-pointer devices only; JS also gates it)
+	   A lerped ring + a fast dot. Grows red over interactive
+	   elements, shrinks to nothing over plain text and media.
+	   ========================================================= */
+	.cursor-ring,.cursor-dot{position:fixed;top:0;left:0;z-index:2000;pointer-events:none;border-radius:50%;
+		transform:translate(-50%,-50%);opacity:0;transition:opacity .3s var(--ease),width .25s var(--ease),height .25s var(--ease),background .25s var(--ease),border-color .25s var(--ease)}
+	.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(211,47,43,.75);mix-blend-mode:normal}
+	.cursor-dot{width:6px;height:6px;background:var(--primary)}
+	.cursor-ready .cursor-ring,.cursor-ready .cursor-dot{opacity:1}
+	/* over links / buttons / interactive cards: ring grows and fills faintly */
+	.cursor-ring.is-link{width:64px;height:64px;background:rgba(211,47,43,.14);border-color:var(--primary)}
+	.cursor-dot.is-link{opacity:0}
+	/* over plain text / images: ring shrinks away, dot stays small */
+	.cursor-ring.is-quiet{width:12px;height:12px;border-color:rgba(211,47,43,.35)}
+	/* hide the OS cursor only when our cursor is live and pointer is fine */
+	@media(hover:hover) and (pointer:fine){
+		body.cursor-ready{cursor:none}
+		body.cursor-ready a,body.cursor-ready button,body.cursor-ready .build-panel,
+		body.cursor-ready input,body.cursor-ready select,body.cursor-ready textarea,
+		body.cursor-ready [data-cursor]{cursor:none}
+	}
+
+	/* =========================================================
+	   RESPONSIVE
+	   ========================================================= */
+	@media(max-width:991px){
+		.about-grid,.split-grid{grid-template-columns:1fr;gap:44px}
+		.stats-grid{grid-template-columns:1fr 1fr}
+		.stat:nth-child(3){border-left:0}
+		.stat{border-top:1px solid rgba(255,255,255,.08)}
+		.stat:nth-child(-n+2){border-top:0}
+		.proj-grid,.tst-grid{grid-template-columns:1fr 1fr}
+		.footer-grid{grid-template-columns:1fr 1fr;gap:34px}
+		.main-nav,.nav-phone{display:none}
+		.nav-toggle{display:block}
+		.main-nav.open{display:block;position:absolute;top:78px;left:0;right:0;background:var(--secondary);padding:20px 24px;box-shadow:var(--shadow-md)}
+		.main-nav.open ul{flex-direction:column;gap:6px}
+		.main-nav.open a{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+		/* What We Build: stack panels, each shows its reveal open */
+		.build-rig{flex-direction:column}
+		.build-panel{flex:none}
+		.build-panel .bp-reveal{max-height:none;opacity:1;margin-top:22px}
+		.build-panel .bp-collapsed-hint{display:none}
+		/* Who We Are: drop the tilt/offset for a clean stacked read */
+		.about-media{padding:0 0 34px}
+		.about-media .frame{width:60%;height:70%;transform:none}
+		.about-figure{transform:none}
+		.about-badge{right:0;top:auto;bottom:-18px}
+		/* How We Work: stack the panel above the selector list */
+		.hiw-stage{grid-template-columns:1fr;gap:18px}
+		.stage-panel{min-height:0}
+		.stage-face{position:absolute}
+		.stage-face.show{position:relative}
+		.stage-panel .p-index{font-size:5rem}
+	}
+	@media(max-width:600px){
+		.section{padding:70px 0}
+		.stats-grid{grid-template-columns:1fr}
+		.stat{border-left:0;border-top:1px solid rgba(255,255,255,.08)}
+		.stat:first-child{border-top:0}
+		.proj-grid,.tst-grid,.form-row{grid-template-columns:1fr}
+		.footer-grid{grid-template-columns:1fr}
+		.hero{min-height:auto;padding:40px 0}
+		.services{margin-top:-40px}
+		.cta-inner{flex-direction:column;align-items:flex-start}
+		.build-panel{padding:28px 24px}
+		/* facility overlay always visible on phones (no hover) */
+		.facility{position:relative;transform:none;opacity:1;padding:18px 4px 0;color:var(--ink)}
+		.about-figure::after{display:none}
+		.facility .f-rows div{color:var(--muted)}
+		.facility .f-rows b{color:var(--ink)}
+		.about-badge{right:auto;left:0}
+		/* How We Work on phones: rail becomes scrollable strip, captions hide */
+		.hiw-top{margin-bottom:30px}
+		.hiw-status{display:none}
+		.rail{height:44px;margin-bottom:2px}
+		.rail-ticks,.rail-line,.rail-fill{top:16px}
+		.rail-line{top:17px}.rail-fill{top:16px}
+		.stop{padding-top:8px}
+		.stop .cap{display:none}
+		.stage-panel{padding:26px 22px}
+		.stage-face{padding:26px 22px}
+		.spec-grid{grid-template-columns:1fr;max-width:none}
+		.stage-panel .p-index{font-size:3.6rem;top:10px;right:18px}
+		.stage-panel h3{font-size:1.4rem}
+		.stage-item{padding:13px 14px;gap:12px}
+		.stage-item .si-ico{width:38px;height:38px}
+	}
+
+	@media(prefers-reduced-motion:reduce){
+		*{animation:none!important;scroll-behavior:auto!important}
+		.reveal{opacity:1;transform:none;transition:none}
+		.meter-fill{transition:none}
+		.rail-fill,.stage-face,.stage-panel,.stage-item,.stop .knob{transition:none!important}
+		.stage-face{transform:none}
+		.build-panel,.bp-reveal,.about-figure,.about-figure img,.about-media .frame,.facility{transition:none!important}
+		.check-list li{opacity:1;transform:none;transition:none}
+		.cursor-ring,.cursor-dot{display:none!important}
+	}
+	</style>
+</head>
+<body>
+
+<!-- ===================== TOP BAR ===================== -->
+<div class="topbar">
+	<div class="container">
+		<ul>
+			<li><i class="fas fa-location-dot"></i> 1619 W Knudsen Drive, Phoenix, AZ 85027</li>
+			<li><i class="far fa-clock"></i> Mon &ndash; Fri, 8:00 to 5:00 MST</li>
+		</ul>
+		<div class="topbar-social">
+			<a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+			<a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+			<a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+		</div>
+	</div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header">
+	<div class="container">
+		<div class="nav-inner">
+			<a href="#home" class="logo"><img src="assets/images/tovey-logo.png" alt="Tovey Engineering"></a>
+			<nav class="main-nav" id="mainNav">
+				<ul>
+					<li><a href="#home" class="active">Home</a></li>
+					<li><a href="#about">About</a></li>
+					<li><a href="#capabilities">Capabilities</a></li>
+					<li><a href="#applications">Applications</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ul>
+			</nav>
+			<div class="nav-cta">
+				<a href="tel:+16234345110" class="nav-phone"><i class="fas fa-phone"></i> (623) 434-5110</a>
+				<a href="#contact" class="btn btn-primary">Request a Quote</a>
+				<button class="nav-toggle" id="navToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+			</div>
+		</div>
+	</div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+	<video class="hero-video" autoplay muted loop playsinline poster="" aria-hidden="true">
+		<source src="assets/images/tovey-hero.mp4" type="video/mp4">
+	</video>
+	<div class="hero-overlay"></div>
+	<div class="container">
+		<div class="hero-content">
+			<span class="eyebrow">Force &amp; Torque Metrology</span>
+			<h1>Measure force with <span class="accent">the accuracy</span> your test demands.</h1>
+			<p>Tovey Engineering builds force transducers, load cells, and calibration systems for the labs that cannot afford to guess. Every unit is designed, machined, and calibrated under one roof in Phoenix.</p>
+			<div class="hero-spec">
+				<div class="item">
+					<div class="num">1 &ndash; 1M <span style="font-size:.7em;color:#FF6B60">LBF</span></div>
+					<div class="lbl">Load cell capacity range</div>
+				</div>
+				<div class="item">
+					<div class="num">&plusmn;0.025<span style="font-size:.7em;color:#FF6B60">%</span></div>
+					<div class="lbl">Measurement uncertainty</div>
+				</div>
+				<div class="item">
+					<div class="num">100%</div>
+					<div class="lbl">Built in-house</div>
+				</div>
+			</div>
+			<div class="hero-actions">
+				<a href="#capabilities" class="btn btn-primary">Explore Capabilities <i class="fas fa-arrow-right"></i></a>
+				<a href="#contact" class="btn btn-outline">Talk to an Engineer</a>
+			</div>
+		</div>
+	</div>
+	<a href="#services" class="hero-scroll" aria-label="Scroll down"><i class="fas fa-chevron-down"></i></a>
+</section>
+
+<!-- ===================== WHAT WE BUILD : expanding panels ===================== -->
+<div class="services" id="services">
+	<div class="container">
+		<div class="build-rig" id="buildRig" role="tablist" aria-label="What we build">
+			<article class="build-panel on" role="tab" tabindex="0" aria-selected="true" data-i="0">
+				<span class="bp-tex" aria-hidden="true"></span>
+				<div class="bp-head">
+					<span class="bp-ico"><i class="fas fa-weight-hanging"></i></span>
+					<span class="bp-no">01 / 03</span>
+				</div>
+				<div class="bp-eyebrow">What we build</div>
+				<h3 class="bp-title">Force Transducers</h3>
+				<p class="bp-lede">Load cells built around the load path, modeled in FEA and hand strain gaged so the output holds under real test conditions.</p>
+				<div class="bp-reveal">
+					<div class="bp-spec"><span class="k">Capacity range</span><span class="v">1 &ndash; 1M LBF</span></div>
+					<div class="bp-chips">
+						<span>Tension &amp; compression</span>
+						<span>Full Wheatstone bridge</span>
+						<span>Fatigue rated</span>
+						<span>OEM sensors</span>
+					</div>
+					<a href="#capabilities" class="bp-cta" data-cursor>View capability <span class="mag" data-mag><i class="fas fa-arrow-right"></i></span></a>
+				</div>
+				<span class="bp-collapsed-hint">Hover to open</span>
+			</article>
+
+			<article class="build-panel" role="tab" tabindex="0" aria-selected="false" data-i="1">
+				<span class="bp-tex" aria-hidden="true"></span>
+				<div class="bp-head">
+					<span class="bp-ico"><i class="fas fa-gauge-high"></i></span>
+					<span class="bp-no">02 / 03</span>
+				</div>
+				<div class="bp-eyebrow">What we build</div>
+				<h3 class="bp-title">Calibration Systems</h3>
+				<p class="bp-lede">Deadweight and reference-based systems for force and torque, delivered ready to run on your metrology floor.</p>
+				<div class="bp-reveal">
+					<div class="bp-spec"><span class="k">Force / torque to</span><span class="v">1M LBF / 100k LBF-IN</span></div>
+					<div class="bp-chips">
+						<span>Uncertainty to 0.025%</span>
+						<span>Traceable references</span>
+						<span>Turnkey install</span>
+						<span>Automated sequences</span>
+					</div>
+					<a href="#capabilities" class="bp-cta" data-cursor>View capability <span class="mag" data-mag><i class="fas fa-arrow-right"></i></span></a>
+				</div>
+				<span class="bp-collapsed-hint">Hover to open</span>
+			</article>
+
+			<article class="build-panel" role="tab" tabindex="0" aria-selected="false" data-i="2">
+				<span class="bp-tex" aria-hidden="true"></span>
+				<div class="bp-head">
+					<span class="bp-ico"><i class="fas fa-compass-drafting"></i></span>
+					<span class="bp-no">03 / 03</span>
+				</div>
+				<div class="bp-eyebrow">What we build</div>
+				<h3 class="bp-title">Custom Engineering</h3>
+				<p class="bp-lede">When no catalog part fits, we design the transducer around your geometry, from first sketch through gaging and certification.</p>
+				<div class="bp-reveal">
+					<div class="bp-spec"><span class="k">Lead capability</span><span class="v">Design to certified unit</span></div>
+					<div class="bp-chips">
+						<span>FEA modeling</span>
+						<span>Rapid prototyping</span>
+						<span>In-house CNC</span>
+						<span>Applications engineering</span>
+					</div>
+					<a href="#contact" class="bp-cta" data-cursor>Start a build <span class="mag" data-mag><i class="fas fa-arrow-right"></i></span></a>
+				</div>
+				<span class="bp-collapsed-hint">Hover to open</span>
+			</article>
+		</div>
+	</div>
+</div>
+
+<!-- ===================== WHO WE ARE : offset composition ===================== -->
+<section class="section" id="about">
+	<div class="container">
+		<div class="about-grid">
+			<div class="about-media reveal">
+				<div class="frame" aria-hidden="true"></div>
+				<div class="about-figure" tabindex="0">
+					<img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" alt="Technician working on precision force measurement equipment">
+					<div class="facility">
+						<span class="f-tag"><span class="tk"></span> Phoenix, Arizona</span>
+						<div class="f-rows">
+							<div><b>18,000 SF</b> office &amp; assembly</div>
+							<div><b>12,000 SF</b> CNC machine center</div>
+						</div>
+					</div>
+				</div>
+				<div class="about-badge">
+					<div class="n" data-count="30000">0<span class="unit">SF</span></div>
+					<div class="t">Manufacturing floor</div>
+				</div>
+			</div>
+			<div class="about-text reveal">
+				<div class="section-head">
+					<span class="eyebrow">Who we are</span>
+					<h2>Precision is not a feature. It is the whole product.</h2>
+				</div>
+				<p class="lead" style="margin-top:20px">Tovey Engineering supports high-end R&amp;D and test work for aerospace, automotive, and defense customers, and serves as a resource for commercial and military metrology labs that need force and torque measurements they can defend.</p>
+				<ul class="check-list" id="aboutChecks">
+					<li><span class="ck"><i class="fas fa-check"></i></span><span>Design, machining, strain gaging, and calibration all happen <b>in-house</b>, so quality is never handed off.</span></li>
+					<li><span class="ck"><i class="fas fa-check"></i></span><span>Finite element analysis and rapid prototyping shorten the path from concept to a working transducer.</span></li>
+					<li><span class="ck"><i class="fas fa-check"></i></span><span>Accredited force and torque calibration keeps every measurement <b>traceable and audit-ready</b>.</span></li>
+					<li><span class="ck"><i class="fas fa-check"></i></span><span>Measurement uncertainty runs as low as <b>0.025% of reading</b>, verified against traceable references.</span></li>
+					<li><span class="ck"><i class="fas fa-check"></i></span><span>Load cells and systems tested on our own floor, from <b>1 to 1 million LBF</b>, before anything ships.</span></li>
+				</ul>
+				<a href="#capabilities" class="btn btn-dark" data-cursor>Our Capabilities <i class="fas fa-arrow-right"></i></a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===================== STAT BAND ===================== -->
+<section class="stats">
+	<div class="container">
+		<div class="stats-grid">
+			<div class="stat reveal">
+				<div class="s-ico"><i class="fas fa-industry"></i></div>
+				<div class="num" data-count="30000">0<span class="unit">SF</span></div>
+				<div class="lbl">Office &amp; machine floor</div>
+			</div>
+			<div class="stat reveal">
+				<div class="s-ico"><i class="fas fa-gears"></i></div>
+				<div class="num" data-count="13">0</div>
+				<div class="lbl">CNC machines</div>
+			</div>
+			<div class="stat reveal">
+				<div class="s-ico"><i class="fas fa-bullseye"></i></div>
+				<div class="num">&plusmn;0.025<span class="unit">%</span></div>
+				<div class="lbl">Of reading</div>
+			</div>
+			<div class="stat reveal">
+				<div class="s-ico"><i class="fas fa-weight-scale"></i></div>
+				<div class="num" data-count="1">0<span class="unit">M LBF</span></div>
+				<div class="lbl">Top calibration force</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===================== HOW WE WORK : "The Calibration Line" ===================== -->
+<section class="hiw section" id="process" aria-labelledby="hiw-title">
+	<div class="container hiw-inner">
+		<!-- header -->
+		<div class="hiw-top reveal">
+			<div>
+				<span class="eyebrow">How we work</span>
+				<h2 id="hiw-title">A part earns its number one stage at a time.</h2>
+			</div>
+			<div class="hiw-status" aria-hidden="true">
+				<span class="dot"></span> Stage <b id="hiwStageNum">01</b> / 04 &nbsp;&middot;&nbsp; <b id="hiwStageName">Design &amp; FEA</b>
+			</div>
+		</div>
+
+		<!-- calibration rail (the stepper control) -->
+		<div class="rail reveal" role="tablist" aria-label="Manufacturing stages">
+			<div class="rail-line"></div>
+			<div class="rail-ticks" aria-hidden="true"></div>
+			<div class="rail-fill" id="railFill"></div>
+			<div class="rail-stops" id="railStops">
+				<button class="stop on" role="tab" aria-selected="true" aria-controls="stageFaces" data-i="0"><span class="knob"></span><span class="cap">Design</span></button>
+				<button class="stop" role="tab" aria-selected="false" aria-controls="stageFaces" data-i="1"><span class="knob"></span><span class="cap">Machine</span></button>
+				<button class="stop" role="tab" aria-selected="false" aria-controls="stageFaces" data-i="2"><span class="knob"></span><span class="cap">Gage</span></button>
+				<button class="stop" role="tab" aria-selected="false" aria-controls="stageFaces" data-i="3"><span class="knob"></span><span class="cap">Calibrate</span></button>
+			</div>
+		</div>
+
+		<!-- asymmetric stage cluster: wide spec panel + compressed selector list -->
+		<div class="hiw-stage reveal">
+			<!-- LEFT: the active stage spec sheet (faces crossfade) -->
+			<div class="stage-panel" id="stagePanel" data-tilt>
+				<div id="stageFaces">
+					<!-- Stage 01 -->
+					<div class="stage-face show" data-face="0">
+						<span class="p-index" aria-hidden="true">01</span>
+						<span class="p-kicker"><span class="tk"></span> Stage 01</span>
+						<h3>Design &amp; FEA</h3>
+						<p class="p-body">We start with the load path, not the housing. The element gets modeled in finite element analysis first, so we know where the strain concentrates before a single chip is cut.</p>
+						<div class="spec-grid">
+							<div class="spec-cell"><div class="k">Method</div><div class="v">FEA + hand calc</div></div>
+							<div class="spec-cell"><div class="k">Output</div><div class="v">Element geometry</div></div>
+							<div class="spec-cell"><div class="k">Target strain</div><div class="v">~1500<span class="u">&micro;&epsilon;</span></div></div>
+							<div class="spec-cell"><div class="k">Iterations</div><div class="v">Until it holds</div></div>
+						</div>
+					</div>
+					<!-- Stage 02 -->
+					<div class="stage-face" data-face="1">
+						<span class="p-index" aria-hidden="true">02</span>
+						<span class="p-kicker"><span class="tk"></span> Stage 02</span>
+						<h3>Machine In-House</h3>
+						<p class="p-body">The element is cut on our own CNC floor, 13 machines across a 12,000 SF center. Keeping the machining under our roof means the tolerance we designed is the tolerance we hold.</p>
+						<div class="spec-grid">
+							<div class="spec-cell"><div class="k">CNC machines</div><div class="v">13</div></div>
+							<div class="spec-cell"><div class="k">Machine floor</div><div class="v">12,000<span class="u">SF</span></div></div>
+							<div class="spec-cell"><div class="k">Material</div><div class="v">Tool &amp; alloy steel</div></div>
+							<div class="spec-cell"><div class="k">Handoffs</div><div class="v">None</div></div>
+						</div>
+					</div>
+					<!-- Stage 03 -->
+					<div class="stage-face" data-face="2">
+						<span class="p-index" aria-hidden="true">03</span>
+						<span class="p-kicker"><span class="tk"></span> Stage 03</span>
+						<h3>Strain Gage</h3>
+						<p class="p-body">Gages go on by hand, by technicians who do this and nothing else. Bond, wire, and temperature compensation decide whether the sensor drifts, so this is where the patience goes.</p>
+						<div class="spec-grid">
+							<div class="spec-cell"><div class="k">Bridge</div><div class="v">Full Wheatstone</div></div>
+							<div class="spec-cell"><div class="k">Comp</div><div class="v">Temp + modulus</div></div>
+							<div class="spec-cell"><div class="k">Application</div><div class="v">Hand-bonded</div></div>
+							<div class="spec-cell"><div class="k">Capacity</div><div class="v">1&ndash;1M<span class="u">LBF</span></div></div>
+						</div>
+					</div>
+					<!-- Stage 04 -->
+					<div class="stage-face" data-face="3">
+						<span class="p-index" aria-hidden="true">04</span>
+						<span class="p-kicker"><span class="tk"></span> Stage 04</span>
+						<h3>Calibrate &amp; Certify</h3>
+						<p class="p-body">Every unit is loaded against traceable references and its curve recorded. It ships with the paperwork your audit will ask for, down to a measurement uncertainty of 0.025% of reading.</p>
+						<div class="spec-grid">
+							<div class="spec-cell"><div class="k">Uncertainty</div><div class="v">&plusmn;0.025<span class="u">%</span></div></div>
+							<div class="spec-cell"><div class="k">Traceable</div><div class="v">Yes</div></div>
+							<div class="spec-cell"><div class="k">Force to</div><div class="v">1M<span class="u">LBF</span></div></div>
+							<div class="spec-cell"><div class="k">Torque to</div><div class="v">100k<span class="u">LBF-IN</span></div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- RIGHT: compressed stage selector -->
+			<div class="stage-list" id="stageList">
+				<button class="stage-item on" data-i="0">
+					<span class="si-ico"><i class="fas fa-pen-ruler"></i></span>
+					<span class="si-txt"><span class="si-n">01 / Design</span><span class="si-t">Design &amp; FEA</span></span>
+					<span class="si-arrow"><i class="fas fa-arrow-right"></i></span>
+				</button>
+				<button class="stage-item" data-i="1">
+					<span class="si-ico"><i class="fas fa-gears"></i></span>
+					<span class="si-txt"><span class="si-n">02 / Machine</span><span class="si-t">Machine In-House</span></span>
+					<span class="si-arrow"><i class="fas fa-arrow-right"></i></span>
+				</button>
+				<button class="stage-item" data-i="2">
+					<span class="si-ico"><i class="fas fa-wave-square"></i></span>
+					<span class="si-txt"><span class="si-n">03 / Gage</span><span class="si-t">Strain Gage</span></span>
+					<span class="si-arrow"><i class="fas fa-arrow-right"></i></span>
+				</button>
+				<button class="stage-item" data-i="3">
+					<span class="si-ico"><i class="fas fa-certificate"></i></span>
+					<span class="si-txt"><span class="si-n">04 / Calibrate</span><span class="si-t">Calibrate &amp; Certify</span></span>
+					<span class="si-arrow"><i class="fas fa-arrow-right"></i></span>
+				</button>
+			</div>
+		</div>
+
+		<div class="hiw-foot reveal">
+			<a href="#capabilities" class="btn btn-primary">See What We Build <i class="fas fa-arrow-right"></i></a>
+			<span class="note">Hover the rail, or use <b>&larr; &rarr;</b> to step through.</span>
+		</div>
+	</div>
+</section>
+
+<!-- ===================== CAPABILITIES + CONTACT ===================== -->
+<section class="section" id="capabilities">
+	<div class="container">
+		<div class="split-grid">
+			<div class="reveal">
+				<div class="section-head">
+					<span class="eyebrow">Capabilities</span>
+					<h2>What we do, and how deep it goes.</h2>
+				</div>
+				<p class="lead" style="margin:18px 0 34px">Force and torque are our whole focus, so the work goes further than a catalog part number. Here is where our shop spends its time.</p>
+				<div class="meter"><div class="meter-top"><span class="m-name">Force transducer design</span><span class="m-val">98%</span></div><div class="meter-track"><div class="meter-fill" data-w="98"></div></div></div>
+				<div class="meter"><div class="meter-top"><span class="m-name">Calibration systems</span><span class="m-val">95%</span></div><div class="meter-track"><div class="meter-fill" data-w="95"></div></div></div>
+				<div class="meter"><div class="meter-top"><span class="m-name">Custom &amp; OEM sensors</span><span class="m-val">92%</span></div><div class="meter-track"><div class="meter-fill" data-w="92"></div></div></div>
+				<div class="meter"><div class="meter-top"><span class="m-name">Accredited calibration services</span><span class="m-val">90%</span></div><div class="meter-track"><div class="meter-fill" data-w="90"></div></div></div>
+			</div>
+			<div class="reveal" id="contact">
+				<div class="contact-card">
+					<span class="eyebrow">Request a quote</span>
+					<h2>Tell us what you need to measure.</h2>
+					<p class="sub">Send the capacity, accuracy, and geometry you are working with. An engineer will get back to you, not a form auto-reply.</p>
+					<form onsubmit="return handleSubmit(event)">
+						<div class="form-row">
+							<div class="field"><label for="fn">Full name</label><input id="fn" type="text" placeholder="Jane Doe" required></div>
+							<div class="field"><label for="co">Company</label><input id="co" type="text" placeholder="Lab or company"></div>
+						</div>
+						<div class="form-row">
+							<div class="field"><label for="em">Email</label><input id="em" type="email" placeholder="you@company.com" required></div>
+							<div class="field"><label for="ph">Phone</label><input id="ph" type="tel" placeholder="(000) 000-0000"></div>
+						</div>
+						<div class="field">
+							<label for="need">What are you looking for</label>
+							<select id="need">
+								<option>Force transducer / load cell</option>
+								<option>Force calibration system</option>
+								<option>Torque calibration system</option>
+								<option>Custom or OEM design</option>
+								<option>Calibration services</option>
+							</select>
+						</div>
+						<div class="field"><label for="msg">Details</label><textarea id="msg" placeholder="Capacity, accuracy target, application, timeline..."></textarea></div>
+						<button type="submit" class="btn btn-primary">Send Request <i class="fas fa-paper-plane"></i></button>
+						<p class="form-note" id="formNote">We reply to quote requests within one business day.</p>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===================== APPLICATIONS ===================== -->
+<section class="section projects" id="applications">
+	<div class="container">
+		<div class="section-head center">
+			<span class="eyebrow on-dark center">Where our sensors work</span>
+			<h2 style="color:#fff">Built for the tests that have no margin.</h2>
+		</div>
+		<div class="proj-grid">
+			<div class="proj-card reveal">
+				<img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=700&q=80" alt="Aerospace testing">
+				<div class="proj-info"><a href="#" class="go"><i class="fas fa-arrow-right"></i></a><span class="tag">Aerospace</span><h4>Airframe &amp; engine test rigs</h4></div>
+			</div>
+			<div class="proj-card reveal">
+				<img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80" alt="Automotive testing">
+				<div class="proj-info"><a href="#" class="go"><i class="fas fa-arrow-right"></i></a><span class="tag">Automotive</span><h4>Powertrain &amp; durability R&amp;D</h4></div>
+			</div>
+			<div class="proj-card reveal">
+				<img src="https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=700&q=80" alt="Materials testing lab">
+				<div class="proj-info"><a href="#" class="go"><i class="fas fa-arrow-right"></i></a><span class="tag">Materials</span><h4>Universal &amp; fatigue testing</h4></div>
+			</div>
+			<div class="proj-card reveal">
+				<img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=700&q=80" alt="Metrology laboratory">
+				<div class="proj-info"><a href="#" class="go"><i class="fas fa-arrow-right"></i></a><span class="tag">Metrology</span><h4>Commercial calibration labs</h4></div>
+			</div>
+			<div class="proj-card reveal">
+				<img src="https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?auto=format&fit=crop&w=700&q=80" alt="Defense metrology">
+				<div class="proj-info"><a href="#" class="go"><i class="fas fa-arrow-right"></i></a><span class="tag">Defense</span><h4>Military metrology programs</h4></div>
+			</div>
+			<div class="proj-card reveal">
+				<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80" alt="Research and development">
+				<div class="proj-info"><a href="#" class="go"><i class="fas fa-arrow-right"></i></a><span class="tag">R &amp; D</span><h4>University &amp; corporate research</h4></div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="section">
+	<div class="container">
+		<div class="section-head center">
+			<span class="eyebrow center">What labs tell us</span>
+			<h2>Trusted where the reading has to hold up.</h2>
+		</div>
+		<div class="tst-grid">
+			<div class="tst-card reveal">
+				<div class="quote">&ldquo;</div>
+				<div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+				<p>The load cell they built for our engine stand held its calibration through a full test campaign. When we called with a question, the person who answered had actually designed it.</p>
+				<div class="tst-who"><div class="av">MR</div><div><div class="n">Test Lab Manager</div><div class="r">Aerospace propulsion group</div></div></div>
+			</div>
+			<div class="tst-card reveal">
+				<div class="quote">&ldquo;</div>
+				<div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+				<p>We needed a calibration system with a geometry no catalog covers. Tovey designed it, machined it, and had it on our floor without the drama I expected from a custom build.</p>
+				<div class="tst-who"><div class="av">KP</div><div><div class="n">Metrology Engineer</div><div class="r">Commercial calibration lab</div></div></div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===================== CLIENT STRIP ===================== -->
+<div class="clients">
+	<div class="container">
+		<div class="clients-row">
+			<div class="client"><i class="fas fa-plane"></i> Aerospace</div>
+			<div class="client"><i class="fas fa-car"></i> Automotive</div>
+			<div class="client"><i class="fas fa-shield-halved"></i> Defense</div>
+			<div class="client"><i class="fas fa-flask"></i> Research</div>
+			<div class="client"><i class="fas fa-ruler-combined"></i> Metrology</div>
+			<div class="client"><i class="fas fa-microscope"></i> Materials</div>
+		</div>
+	</div>
+</div>
+
+<!-- ===================== CTA STRIP ===================== -->
+<section class="cta-strip">
+	<div class="container">
+		<div class="cta-inner">
+			<div>
+				<h2>Have a measurement problem that off-the-shelf can't solve?</h2>
+				<p>Send us the load path. We will tell you honestly whether we are the right shop for it.</p>
+			</div>
+			<a href="#contact" class="btn btn-dark">Start a Conversation <i class="fas fa-arrow-right"></i></a>
+		</div>
+	</div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+	<div class="footer-top">
+		<div class="container">
+			<div class="footer-grid">
+				<div class="footer-col">
+					<div class="footer-logo"><img src="assets/images/tovey-logo.png" alt="Tovey Engineering"></div>
+					<p>Force transducers and force and torque calibration systems, designed and built in-house for the aerospace, automotive, and metrology fields.</p>
+					<div class="footer-social">
+						<a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+						<a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+						<a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+					</div>
+				</div>
+				<div class="footer-col">
+					<h4>Company</h4>
+					<ul>
+						<li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+						<li><a href="#capabilities"><i class="fas fa-chevron-right"></i> Capabilities</a></li>
+						<li><a href="#applications"><i class="fas fa-chevron-right"></i> Applications</a></li>
+						<li><a href="#contact"><i class="fas fa-chevron-right"></i> Request a Quote</a></li>
+					</ul>
+				</div>
+				<div class="footer-col">
+					<h4>What We Build</h4>
+					<ul>
+						<li><a href="#"><i class="fas fa-chevron-right"></i> Load Cells</a></li>
+						<li><a href="#"><i class="fas fa-chevron-right"></i> Force Calibration</a></li>
+						<li><a href="#"><i class="fas fa-chevron-right"></i> Torque Calibration</a></li>
+						<li><a href="#"><i class="fas fa-chevron-right"></i> Custom &amp; OEM</a></li>
+						<li><a href="#"><i class="fas fa-chevron-right"></i> Calibration Services</a></li>
+					</ul>
+				</div>
+				<div class="footer-col">
+					<h4>Get In Touch</h4>
+					<ul class="footer-contact">
+						<li><i class="fas fa-location-dot"></i><span>1619 W Knudsen Drive,<br>Phoenix, AZ 85027</span></li>
+						<li><i class="fas fa-phone"></i><span>(623) 434-5110<br><span style="color:#8A9098">Fax (623) 434-5130</span></span></li>
+						<li><i class="fas fa-envelope"></i><span>inquiry@toveyengineering.com</span></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="footer-bottom">
+		<div class="container">
+			<p>Copyright &copy; <span id="year">2026</span> Tovey Engineering. All rights reserved.</p>
+			<div class="footer-links">
+				<a href="#">Privacy Policy</a>
+				<a href="#">Terms of Use</a>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<button class="scrolltop" id="scrollTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+/* ---- Mobile nav ---- */
+var navToggle=document.getElementById('navToggle'),mainNav=document.getElementById('mainNav');
+navToggle.addEventListener('click',function(){mainNav.classList.toggle('open');});
+mainNav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mainNav.classList.remove('open');});});
+
+/* ---- Reveal on scroll ---- */
+var io=new IntersectionObserver(function(entries){
+	entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+/* ---- Count-up stats ---- */
+function fmt(n){return n>=1000?n.toLocaleString('en-US'):n;}
+var counted=new IntersectionObserver(function(entries){
+	entries.forEach(function(e){
+		if(!e.isIntersecting)return;
+		var el=e.target.querySelector('[data-count]');
+		if(el&&!el.dataset.done){
+			el.dataset.done=1;
+			var target=+el.getAttribute('data-count'),unit=el.querySelector('.unit'),
+			    unitHTML=unit?unit.outerHTML:'',start=0,dur=1400,t0=performance.now();
+			(function tick(now){
+				var p=Math.min((now-t0)/dur,1),val=Math.floor(p*target);
+				el.innerHTML=fmt(val)+unitHTML;
+				if(p<1)requestAnimationFrame(tick);else el.innerHTML=fmt(target)+unitHTML;
+			})(t0);
+		}
+		counted.unobserve(e.target);
+	});
+},{threshold:.4});
+document.querySelectorAll('.stat').forEach(function(s){counted.observe(s);});
+
+/* ---- Capability meters ---- */
+var meters=new IntersectionObserver(function(entries){
+	entries.forEach(function(e){
+		if(e.isIntersecting){var f=e.target;f.style.width=f.getAttribute('data-w')+'%';meters.unobserve(f);}
+	});
+},{threshold:.5});
+document.querySelectorAll('.meter-fill').forEach(function(m){meters.observe(m);});
+
+/* ---- Scroll-top + active nav ---- */
+var scrollTop=document.getElementById('scrollTop');
+var sections=['home','about','capabilities','applications','contact'].map(function(id){return document.getElementById(id);});
+var navLinks=document.querySelectorAll('.main-nav a');
+window.addEventListener('scroll',function(){
+	scrollTop.classList.toggle('show',window.scrollY>500);
+	var pos=window.scrollY+140,cur='home';
+	sections.forEach(function(s){if(s&&s.offsetTop<=pos)cur=s.id;});
+	navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+});
+scrollTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+/* ---- Year + form ---- */
+document.getElementById('year').textContent=new Date().getFullYear();
+function handleSubmit(ev){
+	ev.preventDefault();
+	var note=document.getElementById('formNote');
+	note.textContent='Thanks. Your request is in, and an engineer will reply within one business day.';
+	note.style.color='#FF6B60';
+	ev.target.reset();
+	return false;
+}
+
+/* ---- What We Build : expanding panels (hover / click / keyboard) ---- */
+(function(){
+	var rig=document.getElementById('buildRig');
+	if(!rig)return;
+	var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+	var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+	var panels=[].slice.call(rig.querySelectorAll('.build-panel'));
+	function open(i){
+		panels.forEach(function(p,k){
+			var on=k===i;
+			p.classList.toggle('on',on);
+			p.setAttribute('aria-selected',on?'true':'false');
+		});
+	}
+	panels.forEach(function(p,i){
+		if(fine)p.addEventListener('mouseenter',function(){open(i);});
+		p.addEventListener('click',function(e){
+			if(e.target.closest('.bp-cta'))return; /* let the CTA link work */
+			open(i);
+		});
+		p.addEventListener('focus',function(){open(i);});
+		p.addEventListener('keydown',function(e){
+			if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i);}
+			else if(e.key==='ArrowRight'){e.preventDefault();(panels[i+1]||panels[0]).focus();}
+			else if(e.key==='ArrowLeft'){e.preventDefault();(panels[i-1]||panels[panels.length-1]).focus();}
+		});
+	});
+})();
+
+/* ---- Who We Are : staggered checklist reveal + badge count-up ---- */
+(function(){
+	var list=document.getElementById('aboutChecks');
+	if(!list)return;
+	var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+	var rows=[].slice.call(list.querySelectorAll('li'));
+	var seen=new IntersectionObserver(function(ents){
+		ents.forEach(function(en){
+			if(!en.isIntersecting)return;
+			rows.forEach(function(li,k){
+				setTimeout(function(){li.classList.add('in');},reduce?0:k*110);
+			});
+			seen.disconnect();
+		});
+	},{threshold:.25});
+	seen.observe(list);
+
+	/* count-up for the 30,000 SF badge (its data-count sits outside .stat) */
+	var badge=document.querySelector('#about .about-badge .num[data-count]');
+	if(badge){
+		var bseen=new IntersectionObserver(function(ents){
+			ents.forEach(function(en){
+				if(!en.isIntersecting||badge.dataset.done)return;
+				badge.dataset.done=1;
+				var target=+badge.getAttribute('data-count');
+				var unit=badge.querySelector('.unit');
+				var unitHTML=unit?unit.outerHTML:'';
+				if(reduce){badge.innerHTML=target.toLocaleString('en-US')+unitHTML;bseen.disconnect();return;}
+				var t0=performance.now(),dur=1500;
+				(function tick(now){
+					var pr=Math.min((now-t0)/dur,1),val=Math.floor(pr*target);
+					badge.innerHTML=val.toLocaleString('en-US')+unitHTML;
+					if(pr<1)requestAnimationFrame(tick);else badge.innerHTML=target.toLocaleString('en-US')+unitHTML;
+				})(t0);
+				bseen.disconnect();
+			});
+		},{threshold:.5});
+		bseen.observe(badge);
+	}
+})();
+
+/* ---- Magnetic buttons (small pull toward the pointer) ---- */
+(function(){
+	var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+	var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+	if(reduce||!fine)return;
+	[].slice.call(document.querySelectorAll('[data-mag]')).forEach(function(el){
+		var host=el.closest('.bp-cta')||el;
+		host.addEventListener('mousemove',function(e){
+			var r=el.getBoundingClientRect();
+			var x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);
+			el.style.transform='translate('+(x*0.35).toFixed(1)+'px,'+(y*0.35).toFixed(1)+'px)';
+		});
+		host.addEventListener('mouseleave',function(){el.style.transform='';});
+	});
+})();
+
+/* ---- Global custom cursor (fine pointer only; off for touch/reduced-motion) ---- */
+(function(){
+	var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+	var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+	if(reduce||!fine)return;
+	var ring=document.createElement('div');ring.className='cursor-ring';
+	var dot=document.createElement('div');dot.className='cursor-dot';
+	document.body.appendChild(ring);document.body.appendChild(dot);
+	var mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my,started=false;
+	function onMove(e){
+		mx=e.clientX;my=e.clientY;
+		dot.style.left=mx+'px';dot.style.top=my+'px';
+		if(!started){started=true;document.body.classList.add('cursor-ready');}
+		var t=e.target;
+		var link=t.closest('a,button,.build-panel,[data-cursor],input,select,textarea,.stage-item,.stop,.proj-card');
+		var quiet=!link&&!!t.closest('p,h1,h2,h3,h4,span,li,img,figure');
+		ring.classList.toggle('is-link',!!link);
+		ring.classList.toggle('is-quiet',quiet&&!link);
+	}
+	window.addEventListener('mousemove',onMove);
+	/* lerp the ring for smooth trailing */
+	(function loop(){
+		rx+=(mx-rx)*0.18;ry+=(my-ry)*0.18;
+		ring.style.left=rx+'px';ring.style.top=ry+'px';
+		requestAnimationFrame(loop);
+	})();
+	/* hide when the pointer leaves the window */
+	document.addEventListener('mouseleave',function(){ring.style.opacity=0;dot.style.opacity=0;});
+	document.addEventListener('mouseenter',function(){if(started){ring.style.opacity='';dot.style.opacity='';}});
+	/* if a touch happens, kill the cursor entirely */
+	window.addEventListener('touchstart',function(){
+		document.body.classList.remove('cursor-ready');
+		ring.remove();dot.remove();
+	},{once:true,passive:true});
+})();
+
+/* ---- How We Work : "The Calibration Line" interactive stepper ---- */
+(function(){
+	var section=document.getElementById('process');
+	if(!section)return;
+	var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+	var stops=[].slice.call(document.querySelectorAll('#railStops .stop'));
+	var items=[].slice.call(document.querySelectorAll('#stageList .stage-item'));
+	var faces=[].slice.call(document.querySelectorAll('#stageFaces .stage-face'));
+	var fill=document.getElementById('railFill');
+	var numEl=document.getElementById('hiwStageNum');
+	var nameEl=document.getElementById('hiwStageName');
+	var panel=document.getElementById('stagePanel');
+	var N=faces.length,cur=0,auto=null,touched=false;
+	var names=['Design & FEA','Machine In-House','Strain Gage','Calibrate & Certify'];
+
+	function setStage(i,fromUser){
+		i=(i+N)%N;cur=i;
+		stops.forEach(function(s,k){var on=k===i;s.classList.toggle('on',on);s.classList.toggle('done',k<i);s.setAttribute('aria-selected',on?'true':'false');});
+		items.forEach(function(it,k){it.classList.toggle('on',k===i);});
+		faces.forEach(function(f,k){f.classList.toggle('show',k===i);});
+		/* rail fill reaches the active knob: knobs sit at 0,33,66,100% of the track */
+		fill.style.width=(i/(N-1))*100+'%';
+		numEl.textContent=('0'+(i+1)).slice(-2);
+		nameEl.textContent=names[i];
+		if(fromUser)stopAuto();
+	}
+	function stopAuto(){touched=true;if(auto){clearInterval(auto);auto=null;}}
+
+	/* rail stops + list items: click and hover both drive the stage */
+	stops.concat(items).forEach(function(el){
+		var i=+el.getAttribute('data-i');
+		el.addEventListener('click',function(){setStage(i,true);});
+		el.addEventListener('mouseenter',function(){if(!reduce)setStage(i,true);});
+	});
+
+	/* keyboard: arrows step through when the rail has focus */
+	document.getElementById('railStops').addEventListener('keydown',function(e){
+		if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();setStage(cur+1,true);stops[cur].focus();}
+		else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();setStage(cur-1,true);stops[cur].focus();}
+		else if(e.key==='Home'){e.preventDefault();setStage(0,true);stops[0].focus();}
+		else if(e.key==='End'){e.preventDefault();setStage(N-1,true);stops[N-1].focus();}
+	});
+
+	/* magnetic tilt on the spec panel (skipped for reduced-motion / touch) */
+	if(!reduce&&window.matchMedia('(hover:hover)').matches){
+		panel.addEventListener('mousemove',function(e){
+			var r=panel.getBoundingClientRect();
+			var px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+			panel.style.transform='perspective(900px) rotateX('+(-py*4).toFixed(2)+'deg) rotateY('+(px*5).toFixed(2)+'deg)';
+			panel.style.boxShadow='0 30px 70px rgba(0,0,0,.5)';
+		});
+		panel.addEventListener('mouseleave',function(){panel.style.transform='';panel.style.boxShadow='';});
+	}
+
+	/* gentle auto-advance until the user interacts, and only while in view */
+	if(!reduce){
+		var seen=new IntersectionObserver(function(ents){
+			ents.forEach(function(en){
+				if(en.isIntersecting&&!touched&&!auto){auto=setInterval(function(){setStage(cur+1,false);},3200);}
+				else if(!en.isIntersecting&&auto){clearInterval(auto);auto=null;}
+			});
+		},{threshold:.4});
+		seen.observe(section);
+	}
+
+	setStage(0,false);
+})();
+</script>
+</body>
+</html>
